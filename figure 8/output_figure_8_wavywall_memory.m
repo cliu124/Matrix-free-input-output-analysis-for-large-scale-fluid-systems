@@ -14,20 +14,18 @@ FS_TICK  = 44;      % tick label font size
 FS_LEG   = 44;      % legend font size
 
 % Your colors
-% C_MF_CF = [0 0.4470 0.7410];      % blue
-% C_MF_WW = [0.8500 0.3250 0.0980]; % orange
-% C_SP_CF = [0.6350 0.0780 0.1840]; % red
-% C_SP_WW = [0.1059 0.6863 0.4784];   % teal/green
 C_MF_CF = [0 0.4470 0.7410];      % blue
-C_MF_WW = [0 0.4470 0.7410];; % orange
+C_MF_WW = [0 0.4470 0.7410]; % orange
+C_MF_WW_LAP = [0 0 0]; % black
+
 C_SP_CF = [0.6350 0.0780 0.1840]; % red
 C_SP_WW = [0.6350 0.0780 0.1840];  % teal/green
 
 %% ---- Series masks ----
-idx_mf_cf = strcmp(T.MatrixFree_sparseMatrix,'matrix free') & strcmp(T.Channelflow_WavyWall,'Channel flow');
-idx_mf_ww = strcmp(T.MatrixFree_sparseMatrix,'matrix free') & strcmp(T.Channelflow_WavyWall,'Wavy wall');
-idx_sp_cf = strcmp(T.MatrixFree_sparseMatrix,'sparse matrix') & strcmp(T.Channelflow_WavyWall,'Channel flow');
-idx_sp_ww = strcmp(T.MatrixFree_sparseMatrix,'sparse matrix') & strcmp(T.Channelflow_WavyWall,'Wavy wall');
+idx_mf_cf = strcmp(T.MatrixFree_sparseMatrix,'matrix free') & strcmp(T.Channelflow/ wavy wall,'Channel flow');
+idx_mf_ww = strcmp(T.MatrixFree_sparseMatrix,'matrix free') & strcmp(T.Channelflow/ wavy wall,'Wavy wall');
+idx_sp_cf = strcmp(T.MatrixFree_sparseMatrix,'sparse matrix') & strcmp(T.Channelflow/ wavy wall,'Channel flow');
+idx_sp_ww = strcmp(T.MatrixFree_sparseMatrix,'sparse matrix') & strcmp(T.Channelflow/ wavy wall,'Wavy wall');
 
 %% ---- Figure/axes ----
 %fig1 = figure('Units','normalized','Position',[0.12 0.12 0.62 0.58],'Color','w');
