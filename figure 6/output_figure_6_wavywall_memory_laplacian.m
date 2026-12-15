@@ -77,7 +77,7 @@ legend(ax, [h_sp_ww h_mf_ww h_mf_ww_lap], ...
     'Location', 'southeast', 'FontSize', FS_LEG, 'FontName', FONT, 'Box', 'off');
 
 %% ---- Export (raster for slides/preview, vector for LaTeX) ----
-exportgraphics(fig1, 'figure 8a.png', 'Resolution', 300);
+exportgraphics(fig1, 'figure 6a.png', 'Resolution', 300);
 %exportgraphics(fig1, 'memory_vs_N_paper.pdf', 'ContentType', 'vector');
 hold on
 
