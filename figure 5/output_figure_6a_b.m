@@ -33,8 +33,8 @@ epsilon = 0.12;
 % load('sigma_mf.mat');
 % load('params.mat');
 
-Nx = 116;
-Ny = 156;
+Nx = 120;
+Ny = 120;
 N = Nx*Ny;
 Re = 500;
 
