@@ -5,15 +5,15 @@ clc
 % params.kx=0;
 params.kz=1;
 params.omega=1;
-Ny=100;
-Nx=100;
+Ny=30;
+Nx=30;
 params.Ny=Ny;
 params.Nx=Nx;
 params.N=params.Nx*params.Ny;
 params.Re=358;
 params.Ly=2;
 params.Lx=2*pi;
-params.gmres_tol=1e-7;
+params.gmres_tol=1e-6;
 params.gmres_restart=250;
 params.gmres_maxit=params.Nx*params.Ny;
 
