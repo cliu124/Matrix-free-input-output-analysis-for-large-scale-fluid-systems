@@ -5,8 +5,8 @@ clc
 % params.kx=0;
 params.kz=1;
 params.omega=1;
-Ny=140;
-Nx=140;
+Ny=100;
+Nx=100;
 params.Ny=Ny;
 params.Nx=Nx;
 params.N=params.Nx*params.Ny;
@@ -21,7 +21,7 @@ params.gmres_maxit=params.Nx*params.Ny;
 %   'fft_1d_laplacian'    : FFT in x and 1D Chebyshev Laplacian per mode
 %   'fft_1d_resolvent'    : FFT in x and coupled 1D resolvent/Stokes block per mode
 %params.preconditioner_type='fft_1d_resolvent'; %fft_1d_resolvent
-params.preconditioner_type='fft_1d_laplacian'; %fft_1d_resolvent
+params.preconditioner_type='fft_1d_resolvent'; %fft_1d_resolvent
 
 params=prepare_params(params);
 
