@@ -136,7 +136,7 @@ for k = 1:3
     % time (including axis/colorbar labels and tick text), rather than
     % using a fixed crop the way saveas does -- more robust once font
     % sizes get this large.
-    exportgraphics(fig, fullfile(out_dir, sprintf('resp_%s_2D.png', comp_names{k})), ...
+    exportgraphics(fig, fullfile(out_dir, sprintf('figure_3_resp_%s_2D.png', comp_names{k})), ...
         'Resolution', 300);
     saveas(fig, fullfile(out_dir, sprintf('resp_%s_2D.fig', comp_names{k})));
     close(fig);
@@ -185,7 +185,7 @@ for k = 1:3
 
     set(ax,'Position',[0.22 0.20 0.46 0.58]);
 
-    exportgraphics(fig, fullfile(out_dir, sprintf('forc_%s_2D.png', comp_names{k})), ...
+    exportgraphics(fig, fullfile(out_dir, sprintf('figure_3_forc_%s_2D.png', comp_names{k})), ...
         'Resolution', 300);
     saveas(fig, fullfile(out_dir, sprintf('forc_%s_2D.fig', comp_names{k})));
     close(fig);
