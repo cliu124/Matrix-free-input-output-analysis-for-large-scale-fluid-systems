@@ -147,9 +147,9 @@ params.K_inv_xave_diag = spdiags(Kinv_xave,0,Ny,Ny);
 
 %% ================= RUN OPTIONS =================
 run_grid_benchmark  = false;   % benchmark multiple grids: full vs matrix-free
-matrix_free         = false;   % matrix-free calculation for current grid
-full_matrix_only    = true;    % full-matrix calculation only for current grid
-compare_full_matrix = false;   % compare full vs matrix-free for current grid
+matrix_free         = true;   % matrix-free calculation for current grid
+full_matrix_only    = false;    % full-matrix calculation only for current grid
+compare_full_matrix = true;   % compare full vs matrix-free for current grid
 
 % Preconditioner options:
 %   'fft_1d_laplacian'    : FFT in x and 1D Chebyshev Laplacian per mode
@@ -160,7 +160,7 @@ params.preconditioner_type='fft_1d_resolvent'; %fft_1d_resolvent
 %   'lu'       : factorise L once (sparse LU); svds applies H and H' by
 %                forward/back substitution with the stored factors
 %   'explicit' : previous baseline, forms H = C*(L\B) (3N solves, H stored)
-params.full_matrix_method = 'lu';
+params.full_matrix_method = 'explicit';
 
 if run_grid_benchmark
     params.epsilon = epsilon;
