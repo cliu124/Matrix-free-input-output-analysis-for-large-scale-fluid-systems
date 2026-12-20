@@ -7,7 +7,7 @@ folderpath = './'
 cd(folderpath)
 
 % --- PARAMETERS you can edit ---
-results_file = 'resolvent_results_mf_120.mat';   % file produced by your run
+results_file = 'resolvent_results_matrixfree_NxNy120.mat';   % file produced by your run
 out_dir = 'output_figure_3a_b';               % where figures and data will be saved
 plot_log_scale = true;                     % use semilogy for sigma plot
 save_mat_processed = true;                 % save processed arrays
@@ -35,18 +35,18 @@ end
 S = load(results_file);
 
 % Required variables check
-required = {'U_mf_i','S_mf_i','V_mf_i','params_i','sigma_matrix_free'};
+required = {'U_mf','S_mf','V_mf','grid_params','sigma_mf'};
 for k = 1:numel(required)
     if ~isfield(S, required{k})
         error('Missing variable "%s" in %s', required{k}, results_file);
     end
 end
 
-U_mf = S.U_mf_i;
-S_mf = S.S_mf_i;
-V_mf = S.V_mf_i;
-params = S.params_i;
-sigma_mf = S.sigma_matrix_free;
+U_mf = S.U_mf;
+S_mf = S.S_mf;
+V_mf = S.V_mf;
+params = S.grid_params;
+sigma_mf = S.sigma_mf;
 
 % --- grid sizes and indexing ---
 Nx = params.Nx;
@@ -58,6 +58,11 @@ end
 
 % --- reshape left singular vector (response) and right singular vector (forcing) ---
 % ordering in code: [u; v; w] each of length N (Ny*Nx)
+[~,w]=clencurt(Ny-1);
+params.w=w(:);
+params.w_2D=reshape(params.w*ones(1,Nx),N,1);
+params.w_all=[params.w_2D;params.w_2D;params.w_2D];
+
 Uvec = U_mf(:,1).*params.w_all.^(-1/2);
 Vvec = V_mf(:,1).*params.w_all.^(-1/2);
 
@@ -138,7 +143,7 @@ for k = 1:3
 
     set(ax,'Position',[0.22 0.20 0.46 0.58]);
 
-    exportgraphics(fig, fullfile(out_dir, sprintf('resp_%s_2D_mf.png', comp_names{k})), ...
+    exportgraphics(fig, fullfile(out_dir, sprintf('figure_3_resp_%s_2D_mf.png', comp_names{k})), ...
         'Resolution', 300);
     saveas(fig, fullfile(out_dir, sprintf('resp_%s_2D_mf.fig', comp_names{k})));
     close(fig);
@@ -184,7 +189,7 @@ for k = 1:3
     ylabel(ax,'y','FontSize',axis_label_fontsize);
     set(ax,'Position',[0.22 0.20 0.46 0.58]);
 
-    exportgraphics(fig, fullfile(out_dir, sprintf('forc_%s_2D_mf.png', comp_names{k})), ...
+    exportgraphics(fig, fullfile(out_dir, sprintf('figure_3_forc_%s_2D_mf.png', comp_names{k})), ...
         'Resolution', 300);
     saveas(fig, fullfile(out_dir, sprintf('forc_%s_2D_mf.fig', comp_names{k})));
     close(fig);
