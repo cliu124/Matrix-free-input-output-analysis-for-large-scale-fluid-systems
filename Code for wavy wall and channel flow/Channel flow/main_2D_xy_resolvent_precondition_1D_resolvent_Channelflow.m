@@ -13,7 +13,7 @@ params.N=params.Nx*params.Ny;
 params.Re=358;
 params.Ly=2;
 params.Lx=2*pi;
-params.gmres_tol=1e-6;
+params.gmres_tol=1e-7;
 params.gmres_restart=250;
 params.gmres_maxit=params.Nx*params.Ny;
 
