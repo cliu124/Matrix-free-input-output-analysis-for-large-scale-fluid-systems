@@ -6,6 +6,8 @@ clc;
 folderpath = './'
 cd(folderpath)
 
+maxNumCompThreads(1)
+
 load data_x.mat
 load data_y.mat
 load u_mean_zt.mat
@@ -145,14 +147,20 @@ params.K_inv_xave_diag = spdiags(Kinv_xave,0,Ny,Ny);
 
 %% ================= RUN OPTIONS =================
 run_grid_benchmark  = false;   % benchmark multiple grids: full vs matrix-free
-matrix_free         = true;   % matrix-free calculation for current grid
-full_matrix_only    = false;    % full-matrix calculation only for current grid
+matrix_free         = false;   % matrix-free calculation for current grid
+full_matrix_only    = true;    % full-matrix calculation only for current grid
 compare_full_matrix = false;   % compare full vs matrix-free for current grid
 
 % Preconditioner options:
 %   'fft_1d_laplacian'    : FFT in x and 1D Chebyshev Laplacian per mode
 %   'fft_1d_resolvent'    : FFT in x and coupled 1D resolvent/Stokes block per mode
 params.preconditioner_type='fft_1d_resolvent'; %fft_1d_resolvent
+
+% Sparse-matrix (full-matrix) baseline options:
+%   'lu'       : factorise L once (sparse LU); svds applies H and H' by
+%                forward/back substitution with the stored factors
+%   'explicit' : previous baseline, forms H = C*(L\B) (3N solves, H stored)
+params.full_matrix_method = 'lu';
 
 if run_grid_benchmark
     params.epsilon = epsilon;
@@ -265,14 +273,14 @@ if compare_full_matrix
     f_test = randn(3*Ntest,1) + 1i*randn(3*Ntest,1);
 
     Hf_mf   = H_fun(f_test,'notransp',params);
-    Hf_full = H*f_test;
+    Hf_full = apply_full_H(H,f_test);
 
     H_action_error = norm(Hf_mf-Hf_full)/norm(Hf_full);
 
     fprintf('Forward H-action error = %.3e\n',H_action_error);
 
     full_matrix_svd_cpu_start = cputime;
-    [U_full,S_full,V_full] = svds(H,nsv,'largest');
+    [U_full,S_full,V_full] = svds_full(H,3*params.N,nsv,'largest');
     full_matrix_svd_cpu_time_s = cputime-full_matrix_svd_cpu_start;
     full_matrix_total_cpu_time_s = cputime-full_matrix_total_cpu_start;
     sigma_full = diag(S_full);
@@ -374,7 +382,7 @@ if full_matrix_only
 
     % Compute leading singular value/vector
     full_matrix_svd_cpu_start = cputime;
-    [U_full,S_full,V_full] = svds(H,nsv,'largest');
+    [U_full,S_full,V_full] = svds_full(H,3*params.N,nsv,'largest');
     full_matrix_svd_cpu_time_s = ...
         cputime - full_matrix_svd_cpu_start;
 
@@ -436,17 +444,19 @@ for iCase = 1:nCases
     drawnow;
     full_total_cpu_start = cputime;
     full_build_cpu_start = cputime;
-    [H_i,L_i] = resolvent_2D_xy(params_i);
+    [H_i,L_i,Ldec_i] = resolvent_2D_xy(params_i);
     full_build_cpu_s(iCase) = cputime-full_build_cpu_start;
 
     full_svds_cpu_start = cputime;
-    [U_full_i,S_full_i,V_full_i] = svds(H_i,nsv,'largest',svds_opts);
+    [U_full_i,S_full_i,V_full_i] = svds_full(H_i,op_size(1),nsv,'largest',svds_opts);
     full_svds_cpu_s(iCase) = cputime-full_svds_cpu_start;
     full_total_cpu_s(iCase) = cputime-full_total_cpu_start;
     sigma_full(iCase) = S_full_i(1,1);
 
+    % Ldec_i holds the LU factors ('lu'); whos does not count them through H_i.
     full_memory_MB(iCase) = workspace_bytes( ...
-        H_i,L_i,U_full_i,S_full_i,V_full_i)/1024^2;
+        H_i,L_i,Ldec_i,U_full_i,S_full_i,V_full_i)/1024^2;
+    clear H_i L_i Ldec_i
 
     matrix_free_total_cpu_start = cputime;
     matrix_free_setup_cpu_start = cputime;
@@ -845,7 +855,7 @@ L_u_p=[out_u(:);out_v(:);out_w(:);out_p(:)];
 end
 
 
-function [H,L]=resolvent_2D_xy(params)
+function [H,L,Ldec]=resolvent_2D_xy(params)
 
 kz=params.kz;
 omega=params.omega;
@@ -949,8 +959,46 @@ L(sub2ind(size(L),2*N+right_bc,2*N+right_bc))=1;
 B(2*N+left_bc,:)=0;
 B(2*N+right_bc,:)=0;
 
-H = C*(L\B);
+switch params.full_matrix_method
+    case 'lu'
+        % Factorise L once. svds then applies H = C*L^{-1}*B and
+        % H' = B'*L^{-H}*C' through the stored factors (one forward/back
+        % substitution per svds step); H itself is never formed.
+        Ldec = decomposition(L,'lu');
+        H = @(f,tflag) apply_H_lu(f,tflag,Ldec,B,C);
+    case 'explicit'
+        % Previous baseline: 3N solves, H stored as a (nearly full) matrix.
+        Ldec = [];
+        H = C*(L\B);
+    otherwise
+        error('Unknown full_matrix_method: %s',params.full_matrix_method)
+end
 
+end
+
+function y = apply_H_lu(f,tflag,Ldec,B,C)
+if strcmp(tflag,'notransp')
+    y = C*(Ldec\(B*f));
+else
+    y = B'*(Ldec'\(C'*f)); % adjoint reuses the same LU factors
+end
+end
+
+function varargout = svds_full(H,n,varargin)
+% svds for either an explicit H or an LU-based function handle of size n-by-n
+if isa(H,'function_handle')
+    [varargout{1:nargout}] = svds(H,[n n],varargin{:});
+else
+    [varargout{1:nargout}] = svds(H,varargin{:});
+end
+end
+
+function y = apply_full_H(H,f)
+if isa(H,'function_handle')
+    y = H(f,'notransp');
+else
+    y = H*f;
+end
 end
 
 function params_i = rebuild_benchmark_params(params_template,Nx,Ny)
