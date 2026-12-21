@@ -13,6 +13,7 @@ MS       = 24;     % marker size
 FS_LABEL = 40;      % axis label font size
 FS_TICK  = 44;      % tick label font size
 FS_LEG   = 36;      % legend font size
+FS_FIT   = 42;      % font size of the fitted scaling-law labels
 
 % Your colors
 C_MF_CF = [0 0.4470 0.7410];      % blue
@@ -72,6 +73,18 @@ yd = [h_sp_ww.YData h_mf_ww.YData h_mf_ww_lap.YData];
 xlim(ax, [min(xd)/1.15, ax.XLim(2)]);
 ylim(ax, [ax.YLim(1), max(yd)*2.2]);
 
+%% ---- Power-law fits memory ~ c*N^p (sparse-matrix (LU) and matrix-free only) ----
+% Least-squares fit of log10(memory) vs log10(N) to the last FIT_PTS points (largest N) of
+% each series. The Laplacian-preconditioned series is not fitted.
+FIT_PTS    = 3;
+FIT_DIGITS = 2;   % decimal places of the exponent in the label
+p_sp = add_power_fit(ax, h_sp_ww.XData, h_sp_ww.YData, FIT_PTS, C_SP_WW, FIT_DIGITS, ...
+    [1.35 1.0], 'left', FS_FIT, FONT);
+p_mf = add_power_fit(ax, h_mf_ww.XData, h_mf_ww.YData, FIT_PTS, C_MF_WW, FIT_DIGITS, ...
+    [0.70 0.25], 'left', FS_FIT, FONT);
+fprintf('Memory ~ N^p, fitted to the last %d points: sparse-matrix (LU) p = %.*f, matrix-free p = %.*f\n', ...
+    FIT_PTS, FIT_DIGITS, p_sp, FIT_DIGITS, p_mf);
+
 xlabel(ax, 'N (grid size)', 'FontSize', FS_LABEL, 'FontWeight', 'bold', 'FontName', FONT);
 ylabel(ax, 'Memory (GB)', 'FontSize', FS_LABEL, 'FontWeight', 'bold', 'FontName', FONT);
 
@@ -96,5 +109,28 @@ idx_mf_ww = strcmp(T.MatrixFree_sparseMatrix,'matrix free') & strcmp(T.Domain,'W
 idx_mf_ww_lap = strcmp(T.MatrixFree_sparseMatrix,'laplacian') & strcmp(T.Domain,'Wavy wall');
 %idx_sp_cf = strcmp(T.MatrixFree_sparseMatrix,'sparse matrix') & strcmp(T.Channelflow_WavyWall,'Channel flow');
 idx_sp_ww = strcmp(T.MatrixFree_sparseMatrix,SPARSE_METHOD) & strcmp(T.Domain,'Wavy wall');
- 
+
 %close all;
+
+%% ---- Local functions ----
+function p = add_power_fit(ax, N, y, nPts, color, nDigits, labelFactor, hAlign, fontSize, fontName)
+% Fit y = c*N^p by least squares in log-log space to the nPts points with the largest N,
+% draw the fitted line (solid, series colour, behind the markers) over that range extended
+% by 25% at each end, and label it "\sim N^p". labelFactor = [fx fy] places the label at
+% x = fx*N_last and y = fy*(fitted y at N_last).
+[N, iSort] = sort(N(:));
+y = y(:);
+y = y(iSort);
+N = N(end-nPts+1:end);
+y = y(end-nPts+1:end);
+coef = polyfit(log10(N), log10(y), 1);
+p = coef(1);
+Nl = logspace(log10(N(1)/1.25), log10(N(end)*1.25), 50);
+h = plot(ax, Nl, 10.^polyval(coef, log10(Nl)), '-', 'Color', color, 'LineWidth', 2.4, ...
+    'HandleVisibility', 'off');
+uistack(h, 'bottom');
+yLast = 10^polyval(coef, log10(N(end)));
+text(ax, labelFactor(1)*N(end), labelFactor(2)*yLast, ...
+    sprintf('\\sim{}N^{%.*f}', nDigits, p), 'Color', color, 'FontSize', fontSize, ...
+    'FontName', fontName, 'HorizontalAlignment', hAlign, 'VerticalAlignment', 'middle');
+end
