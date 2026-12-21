@@ -32,7 +32,7 @@ No additional multiple singular values found. Successful return.
     matrix_free_memory_MB    matrix_free_preconditioner_setup_cpu_s    matrix_free_svds_cpu_s    matrix_free_total_cpu_s
     _____________________    ______________________________________    ______________________    _______________________
 
-           2992.2                            618.12                            13.85                     631.97         
+           2992.2                            1193.5                            35.56                     1229.1         
 
     sigma_matrix_free    sigma_full    sigma_relative_error    left_vector_error    right_vector_error
     _________________    __________    ____________________    _________________    __________________
@@ -42,6 +42,6 @@ No additional multiple singular values found. Successful return.
     matrix_free_preconditioner_setup_cpu_s    matrix_free_svds_cpu_s    matrix_free_total_cpu_s    full_matrix_build_cpu_s    full_matrix_svds_cpu_s    full_matrix_total_cpu_s
     ______________________________________    ______________________    _______________________    _______________________    ______________________    _______________________
 
-                    618.12                            13.85                     631.97                      16895                     1333.8                     18229         
+                    1193.5                            35.56                     1229.1                      54920                     3795.9                     58716         
 
 matlab exit code: 0

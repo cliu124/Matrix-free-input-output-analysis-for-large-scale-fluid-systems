@@ -1,7 +1,7 @@
 
 === Singular value decomposition A*v = sigma*u, A'*u = sigma*v ===
 
-Computing 1 largest singular values of 43200-by-43200 matrix A.
+Computing 1 largest singular values of 10800-by-10800 matrix A.
 
 Parameters:
   Maximum number of iterations: 30
@@ -32,16 +32,16 @@ No additional multiple singular values found. Successful return.
     matrix_free_memory_MB    matrix_free_preconditioner_setup_cpu_s    matrix_free_svds_cpu_s    matrix_free_total_cpu_s
     _____________________    ______________________________________    ______________________    _______________________
 
-           1917.1                            311.08                             5.93                     317.01         
+           268.36                            19.94                              1.59                      21.53         
 
     sigma_matrix_free    sigma_full    sigma_relative_error    left_vector_error    right_vector_error
     _________________    __________    ____________________    _________________    __________________
 
-         21.072            21.072           1.3205e-10            1.1007e-07            5.8666e-07    
+         21.072            21.072           2.5248e-10            2.5235e-07            2.1428e-06    
 
     matrix_free_preconditioner_setup_cpu_s    matrix_free_svds_cpu_s    matrix_free_total_cpu_s    full_matrix_build_cpu_s    full_matrix_svds_cpu_s    full_matrix_total_cpu_s
     ______________________________________    ______________________    _______________________    _______________________    ______________________    _______________________
 
-                    311.08                             5.93                     317.01                     7604.1                     544.11                    8148.2         
+                    19.94                              1.59                      21.53                      91.73                      31.5                     123.23         
 
 matlab exit code: 0
