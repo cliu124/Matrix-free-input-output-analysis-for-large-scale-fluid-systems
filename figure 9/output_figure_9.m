@@ -117,7 +117,8 @@ for k = 1:3
 
     cb = colorbar;
     cb.Ticks = linspace(-clim_val,clim_val,7);
-    cb.TickLabels = strip_zeros(compose('%.3f',cb.Ticks));
+    nd = 3; while numel(unique(round(cb.Ticks,nd))) < numel(cb.Ticks), nd = nd+1; end  % add digits only if labels would repeat
+    cb.TickLabels = strip_zeros(compose(sprintf('%%.%df',nd),cb.Ticks));
 
     colormap(ax,bluewhitered(256));
 
@@ -194,7 +195,8 @@ for k = 1:3
 
     cb = colorbar;
     cb.Ticks = linspace(-clim_val,clim_val,7);
-    cb.TickLabels = strip_zeros(compose('%.3f',cb.Ticks));
+    nd = 3; while numel(unique(round(cb.Ticks,nd))) < numel(cb.Ticks), nd = nd+1; end  % add digits only if labels would repeat
+    cb.TickLabels = strip_zeros(compose(sprintf('%%.%df',nd),cb.Ticks));
 
     colormap(ax,bluewhitered(256));
 
