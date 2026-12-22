@@ -1,0 +1,41 @@
+Loading matlab/R2025b
+  Loading requirement: pre-module post-module
+
+Lx =
+
+    2.4000
+
+Bulk velocity (uniform grid) = 0.999999
+
+params = 
+
+  struct with fields:
+
+               kz: 1
+            omega: 1
+               Ny: 400
+               Nx: 400
+                N: 160000
+               Re: 1500
+               Ly: 2.2640
+               Lx: 2.4000
+        gmres_tol: 1.0000e-07
+    gmres_restart: 250
+      gmres_maxit: 160000
+
+    sigma_matrix_free
+    _________________
+
+         16.706      
+
+    mean_inner_outer_total inner
+    ____________________________
+
+     148.55    5.0323    1164.7 
+
+    matrix_free_memory_MB    matrix_free_preconditioner_setup_cpu_s    matrix_free_svds_cpu_s    matrix_free_total_cpu_s
+    _____________________    ______________________________________    ______________________    _______________________
+
+            65051                            38965                           2.0422e+05                2.4318e+05       
+
+matlab exit code: 0
