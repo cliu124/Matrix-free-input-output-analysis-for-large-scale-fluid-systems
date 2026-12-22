@@ -1,0 +1,37 @@
+Loading matlab/R2025b
+  Loading requirement: pre-module post-module
+
+Lx =
+
+    2.4000
+
+Bulk velocity (uniform grid) = 0.999994
+
+params = 
+
+  struct with fields:
+
+               kz: 1
+            omega: 1
+               Ny: 140
+               Nx: 140
+                N: 19600
+               Re: 500
+               Ly: 2.2640
+               Lx: 2.4000
+        gmres_tol: 1.0000e-07
+    gmres_restart: 250
+      gmres_maxit: 19600
+
+full_matrix_only = true
+    sigma_full
+    __________
+
+      5.1472  
+
+    full_matrix_build_cpu_s    full_matrix_svds_cpu_s    full_matrix_total_cpu_s
+    _______________________    ______________________    _______________________
+
+          1.3686e+06                   454.84                  1.3691e+06       
+
+matlab exit code: 0
