@@ -76,14 +76,14 @@ ylim(ax, [ax.YLim(1), max(yd)*2.2]);
 %% ---- Power-law fits memory ~ c*N^p (sparse-matrix (LU) and matrix-free only) ----
 % Least-squares fit of log10(memory) vs log10(N) to the last FIT_PTS points (largest N) of
 % each series. The Laplacian-preconditioned series is not fitted.
-FIT_PTS    = 3;
-FIT_DIGITS = 2;   % decimal places of the exponent in the label
-p_sp = add_power_fit(ax, h_sp_ww.XData, h_sp_ww.YData, FIT_PTS, C_SP_WW, FIT_DIGITS, ...
-    [1.35 1.0], 'left', FS_FIT, FONT);
-p_mf = add_power_fit(ax, h_mf_ww.XData, h_mf_ww.YData, FIT_PTS, C_MF_WW, FIT_DIGITS, ...
-    [0.70 0.25], 'left', FS_FIT, FONT);
-fprintf('Memory ~ N^p, fitted to the last %d points: sparse-matrix (LU) p = %.*f, matrix-free p = %.*f\n', ...
-    FIT_PTS, FIT_DIGITS, p_sp, FIT_DIGITS, p_mf);
+%FIT_PTS    = 3;
+%FIT_DIGITS = 2;   % decimal places of the exponent in the label
+%p_sp = add_power_fit(ax, h_sp_ww.XData, h_sp_ww.YData, FIT_PTS, C_SP_WW, FIT_DIGITS, ...
+%    [1.35 1.0], 'left', FS_FIT, FONT);
+%p_mf = add_power_fit(ax, h_mf_ww.XData, h_mf_ww.YData, FIT_PTS, C_MF_WW, FIT_DIGITS, ...
+%    [0.70 0.25], 'left', FS_FIT, FONT);
+%fprintf('Memory ~ N^p, fitted to the last %d points: sparse-matrix (LU) p = %.*f, matrix-free p = %.*f\n', ...
+%    FIT_PTS, FIT_DIGITS, p_sp, FIT_DIGITS, p_mf);
 
 xlabel(ax, 'N (grid size)', 'FontSize', FS_LABEL, 'FontWeight', 'bold', 'FontName', FONT);
 ylabel(ax, 'Memory (GB)', 'FontSize', FS_LABEL, 'FontWeight', 'bold', 'FontName', FONT);

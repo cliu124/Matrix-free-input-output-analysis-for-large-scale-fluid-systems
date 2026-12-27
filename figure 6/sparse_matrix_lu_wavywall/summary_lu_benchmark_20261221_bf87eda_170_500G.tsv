@@ -1,0 +1,2 @@
+label	nx	ny	jobid	output_file	partition	node	state	matlab_exit	sigma	total_cpu_s	build_cpu_s	svds_cpu_s	memory_GB	elapsed	slurm_cpu	req_mem	gmres_inner_last	gmres_outer	gmres_total_inner	matlab_memory_MB	sigma_matrix_free	full_total_cpu_s	mf_total_cpu_s	sigma_relative_error	eps_u	eps_f	L_action_error	H_action_error	log_path
+170	170	170	35627666	matlab_history_35627666	priority	cn645	COMPLETED	0	5.1683	1.0964e+05	1.06e+05	3640.9	437.50	1-06:45:22	1-06:31:37	500G						1.0964e+05							/home/chl23026/lu_benchmark_20261221_bf87eda_170_500G/grid_170x170/matlab_history_35627666
