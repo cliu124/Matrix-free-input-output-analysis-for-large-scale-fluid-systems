@@ -1,0 +1,55 @@
+Loading matlab/R2025b
+  Loading requirement: pre-module post-module
+
+Lx =
+
+    2.4000
+
+Bulk velocity (uniform grid) = 0.999999
+Running resolvent analysis for kz = 1.0000
+
+params = 
+
+  struct with fields:
+
+               kz: 1
+            omega: 1
+               Ny: 120
+               Nx: 120
+                N: 14400
+               Re: 500
+               Ly: 2.2640
+               Lx: 2.4000
+        gmres_tol: 1.0000e-07
+    gmres_restart: 250
+      gmres_maxit: 14400
+
+matrix_free only = true
+Preconditioner type: fft_1d_resolvent
+
+opts = 
+
+  struct with fields:
+
+      tol: 1.0000e-04
+    maxit: 30
+        p: 30
+     disp: 0
+      nsv: 1
+
+    sigma_matrix_free
+    _________________
+
+         5.1768      
+
+    mean_inner_outer_total inner
+    ____________________________
+
+     91.622    1.9832    339.52 
+
+    matrix_free_memory_MB    matrix_free_preconditioner_setup_cpu_s    matrix_free_svds_cpu_s    matrix_free_total_cpu_s
+    _____________________    ______________________________________    ______________________    _______________________
+
+           1917.1                            339.59                            6175.6                    6515.2         
+
+matlab exit code: 0
