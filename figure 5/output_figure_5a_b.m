@@ -11,22 +11,22 @@ cd(folderpath)
 % Output folder
 out_dir = 'output_figure_5a_b';
 
-% results_file = 'resolvent_results_matrixfree_NxNy120.mat';
-% S = load(results_file);
-% 
-% %% Required variables check
-% required = {'U_mf','S_mf','V_mf','params','sigma_mf'};
-% for k = 1:numel(required)
-%     if ~isfield(S, required{k})
-%         error('Missing variable "%s" in %s', required{k}, results_file);
-%     end
-% end
-% 
-% U_mf = S.U_mf;
-% S_mf = S.S_mf;
-% V_mf = S.V_mf;
-% params = S.params;
-% sigma_mf = S.sigma_mf;
+results_file = 'resolvent_results_matrixfree_NxNy120.mat';
+S = load(results_file);
+
+%% Required variables check
+required = {'U_mf','S_mf','V_mf','params','sigma_mf'};
+for k = 1:numel(required)
+    if ~isfield(S, required{k})
+        error('Missing variable "%s" in %s', required{k}, results_file);
+    end
+end
+
+U_mf = S.U_mf;
+S_mf = S.S_mf;
+V_mf = S.V_mf;
+params = S.params;
+sigma_mf = S.sigma_mf;
 
 Nx = 120;
 Ny = 120;
