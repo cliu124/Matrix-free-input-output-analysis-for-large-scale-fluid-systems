@@ -5,8 +5,8 @@ clc
 % params.kx=0;
 params.kz=1;
 params.omega=1;
-Ny=30;
-Nx=30;
+Ny=120;
+Nx=120;
 params.Ny=Ny;
 params.Nx=Nx;
 params.N=params.Nx*params.Ny;
@@ -33,8 +33,8 @@ params=prepare_params(params);
 
 %% ================= RUN OPTIONS =================
 run_grid_benchmark  = false;   % benchmark multiple grids: full vs matrix-free
-matrix_free         = true;   % matrix-free calculation for current grid
-full_matrix_only    = false;    % full-matrix calculation only for current grid
+matrix_free         = false;   % matrix-free calculation for current grid
+full_matrix_only    = true;    % full-matrix calculation only for current grid
 compare_full_matrix = false;   % compare full vs matrix-free for current grid
 
 benchmark_Nx_list = [36 60];
