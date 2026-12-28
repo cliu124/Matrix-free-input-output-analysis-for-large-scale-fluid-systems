@@ -7,7 +7,7 @@ folderpath = './'
 cd(folderpath)
 
 % --- PARAMETERS you can edit ---
-results_file = 'resolvent_results_full_120.mat';   % file produced by your run
+results_file = 'resolvent_results_LU_120.mat';   % file produced by your run
 out_dir = 'output_figure_3c_d';               % where figures and data will be saved
 
 plot_log_scale = true;                     % use semilogy for sigma plot
